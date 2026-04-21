@@ -1,0 +1,133 @@
+[
+{
+"id": "START",
+"type": "start",
+"text": "Good evening. Let's reflect on your day.",
+"next": "A1_Q1"
+},
+
+{
+"id": "A1_Q1",
+"type": "question",
+"text": "How would you describe your day?",
+"options": ["Productive","Mixed","Tough","Frustrating"],
+"next": ["A1_INTRO","A1_INTRO","A1_EXT","A1_EXT"]
+},
+
+{
+"id": "A1_INTRO",
+"type": "question",
+"text": "When something worked well today, what made it happen?",
+"options": [
+"I prepared well",
+"My team helped",
+"I adapted quickly",
+"I got lucky"
+],
+"signal": ["internal","internal","internal","external"],
+"next": ["A1_REFLECT_INT","A1_REFLECT_INT","A1_REFLECT_INT","A1_REFLECT_EXT"]
+},
+
+{
+"id": "A1_EXT",
+"type": "question",
+"text": "When things became difficult, what was your first instinct?",
+"options": [
+"Find what I could control",
+"Wait for help",
+"Push through alone",
+"Feel stuck"
+],
+"signal": ["internal","external","internal","external"],
+"next": ["A1_REFLECT_INT","A1_REFLECT_EXT","A1_REFLECT_INT","A1_REFLECT_EXT"]
+},
+
+{
+"id": "A1_REFLECT_INT",
+"type": "reflection",
+"text": "You showed a sense of agency today. Recognizing your role in outcomes builds growth.",
+"next": "A2_Q1"
+},
+
+{
+"id": "A1_REFLECT_EXT",
+"type": "reflection",
+"text": "Some events felt outside your control. But noticing small choices can bring back your sense of direction.",
+"next": "A2_Q1"
+},
+
+{
+"id": "A2_Q1",
+"type": "question",
+"text": "Which moment best describes your interaction today?",
+"options": [
+"I helped a colleague",
+"I shared knowledge",
+"I expected recognition",
+"I felt others were not doing enough"
+],
+"signal": ["contribution","contribution","entitlement","entitlement"],
+"next": ["A2_REFLECT_POS","A2_REFLECT_POS","A2_REFLECT_NEG","A2_REFLECT_NEG"]
+},
+
+{
+"id": "A2_REFLECT_POS",
+"type": "reflection",
+"text": "Your focus on contribution strengthens the team.",
+"next": "A3_Q1"
+},
+
+{
+"id": "A2_REFLECT_NEG",
+"type": "reflection",
+"text": "Sometimes expectations can overshadow contribution. Reflect on what you can offer tomorrow.",
+"next": "A3_Q1"
+},
+
+{
+"id": "A3_Q1",
+"type": "question",
+"text": "When you think about today's biggest challenge, who comes to mind?",
+"options": [
+"Just me",
+"My team",
+"A colleague",
+"Our customers"
+],
+"next": ["A3_REFLECT_SELF","A3_REFLECT_TEAM","A3_REFLECT_TEAM","A3_REFLECT_WIDE"]
+},
+
+{
+"id": "A3_REFLECT_SELF",
+"type": "reflection",
+"text": "Today's focus was mostly on personal challenges. Expanding perspective toward others can bring new meaning.",
+"next": "SUMMARY"
+},
+
+{
+"id": "A3_REFLECT_TEAM",
+"type": "reflection",
+"text": "You considered the people around you. Collaboration builds stronger outcomes.",
+"next": "SUMMARY"
+},
+
+{
+"id": "A3_REFLECT_WIDE",
+"type": "reflection",
+"text": "You thought about the broader impact of your work. This outward focus often creates deeper purpose.",
+"next": "SUMMARY"
+},
+
+{
+"id": "SUMMARY",
+"type": "summary",
+"text": "Your reflections today show patterns in how you respond to challenges, contribute to others, and view your role in a larger system.",
+"next": "END"
+},
+
+{
+"id": "END",
+"type": "end",
+"text": "Reflection complete. See you tomorrow."
+}
+]
